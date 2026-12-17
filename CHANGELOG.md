@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-17
+
 ### Added
 
 - First version of the Generac MobileLink integration (cloud): one device per generator with status, running, connection, alert level, run hours and battery voltage.
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices, the Open-Meteo example and their manifest entries.
 
-[Unreleased]: https://github.com/gboulvin/gladys-generac-mobilelink/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-generac-mobilelink/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-generac-mobilelink/releases/tag/v1.1.0
