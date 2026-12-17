@@ -1,21 +1,37 @@
 # Generac MobileLink
 
-Intégration Generac MobileLink pour Gladys Assistant.
+Générateurs Generac et Honeywell : état, alertes, heures de marche
 
 ## Installation
 
-1. Dans Gladys, ouvrez **Intégrations**, puis le store des intégrations externes.
-2. Cherchez **Generac MobileLink** et cliquez sur **Installer**.
-3. Attendez que le conteneur démarre : l'intégration apparaît dans la liste.
+Dans Gladys, ouvrez **Intégrations**, puis le store des intégrations externes, cherchez **Generac MobileLink** et cliquez sur **Installer**.
 
 ## Configuration
 
-Ouvrez l'onglet **Configuration** de l'intégration et remplissez les champs demandés. Chaque champ est expliqué directement à l'écran. Enregistrez : l'intégration se connecte et affiche son état.
+MobileLink n'a pas d'API publique (ni locale : cette intégration passe uniquement par le **cloud**). Comme l'intégration Home Assistant qu'elle reproduit ([ha-generac](https://github.com/binarydev/ha-generac)), elle lit les mêmes données que l'application web MobileLink :
 
-## Utilisation
+1. Connectez-vous à [app.mobilelinkgen.com](https://app.mobilelinkgen.com) dans votre navigateur.
+2. Dans les outils de développement (onglet Réseau), copiez l'en-tête `Cookie` d'une requête vers ce site.
+3. Collez-le dans **Cookie de session**, réglez l'**Intervalle de rafraîchissement** (60 s minimum), enregistrez, puis cliquez sur **Tester la connexion**.
 
-Les appareils trouvés par l'intégration apparaissent dans Gladys. Vous pouvez les ajouter à vos tableaux de bord et les utiliser dans vos scènes.
+Le cookie expire de temps en temps : collez-en un nouveau quand l'état indique que la session a expiré. Il est stocké comme un secret et jamais journalisé.
+
+## Appareils
+
+Chaque générateur de votre compte est proposé dans l'onglet Découverte, avec : état (texte), en marche, connecté au cloud, niveau d'alerte (0 aucune, 1 entretien, 2 alerte), heures de marche et tension de la batterie (quand MobileLink les fournit).
+
+## Scènes et tableaux de bord
+
+**Déclencheurs** : état du générateur changé, alerte du générateur (alerte ou entretien), connexion du générateur changée (en ligne ou hors ligne). Chacun part une fois par changement, avec des filtres sur le générateur.
+
+**Action** : rafraîchir les générateurs (sorties : générateurs trouvés, en marche, avec une alerte).
+
+**Widget** : _Générateurs_ affiche l'état de chaque générateur, avec un bouton de rafraîchissement.
+
+## Limites
+
+Les points d'accès MobileLink ne sont pas documentés par Generac et peuvent changer. Le pilotage du générateur (démarrage/arrêt) n'est pas proposé.
 
 ## Aide
 
-Une question ou un problème ? Posez-la sur le [forum de la communauté Gladys](https://community.gladysassistant.com) ou ouvrez une issue sur le [dépôt GitHub](https://github.com/gboulvin/gladys-generac-mobilelink/issues).
+Une question ou un problème ? Demandez sur le [forum de la communauté Gladys](https://community.gladysassistant.com) ou ouvrez une issue sur le [dépôt GitHub](https://github.com/gboulvin/gladys-generac-mobilelink/issues).

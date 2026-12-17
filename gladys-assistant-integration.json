@@ -4,78 +4,84 @@
   "name": "Generac MobileLink",
   "description": {
     "en": "Generac and Honeywell generators: status, alerts, runtime",
-    "fr": "Intégration Generac MobileLink pour Gladys Assistant.",
-    "de": "Generac MobileLink-Integration für Gladys Assistant.",
-    "es": "Integración de Generac MobileLink para Gladys Assistant."
+    "fr": "Générateurs Generac et Honeywell : état, alertes, heures de marche",
+    "de": "Generac- und Honeywell-Generatoren: Status, Warnungen, Laufzeit",
+    "es": "Generadores Generac y Honeywell: estado, alertas, horas de uso"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-generac-mobilelink:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-generac-mobilelink/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "MobileLink has no public API. Sign in to app.mobilelinkgen.com in your browser, then paste the Cookie header of a request to that site below.",
+        "fr": "MobileLink n'a pas d'API publique. Connectez-vous à app.mobilelinkgen.com dans votre navigateur, puis collez ci-dessous l'en-tête Cookie d'une requête vers ce site.",
+        "de": "MobileLink hat keine öffentliche API. Melden Sie sich im Browser bei app.mobilelinkgen.com an und fügen Sie unten den Cookie-Header einer Anfrage an diese Seite ein.",
+        "es": "MobileLink no tiene API pública. Inicie sesión en app.mobilelinkgen.com en su navegador y pegue abajo la cabecera Cookie de una petición a ese sitio."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://app.mobilelinkgen.com",
+          "label": {
+            "en": "Generac MobileLink",
+            "fr": "Generac MobileLink",
+            "de": "Generac MobileLink",
+            "es": "Generac MobileLink"
+          }
+        },
+        {
+          "url": "https://github.com/binarydev/ha-generac",
+          "label": {
+            "en": "Home Assistant integration",
+            "fr": "Intégration Home Assistant",
+            "de": "Home-Assistant-Integration",
+            "es": "Integración de Home Assistant"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "session_cookie",
+      "type": "secret",
+      "label": {
+        "en": "Session cookie",
+        "fr": "Cookie de session",
+        "de": "Session-Cookie",
+        "es": "Cookie de sesión"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "Cookie header copied from a signed-in MobileLink browser session. Renew it when it expires.",
+        "fr": "En-tête Cookie copié d'une session MobileLink ouverte dans le navigateur. À renouveler à son expiration.",
+        "de": "Cookie-Header aus einer angemeldeten MobileLink-Browsersitzung. Bei Ablauf erneuern.",
+        "es": "Cabecera Cookie copiada de una sesión de MobileLink abierta en el navegador. Renuévela al caducar."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud, en secondes (une minute minimum).",
+        "de": "Wie oft die Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la nube, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +91,380 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "generator_status_changed",
+      "label": {
+        "en": "Generator status changed",
+        "fr": "État du générateur changé",
+        "de": "Generatorstatus geändert",
+        "es": "Estado del generador cambiado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A generator went from one status to another (running, stopped, warning...).",
+        "fr": "Un générateur est passé d'un état à un autre (en marche, arrêté, alerte...).",
+        "de": "Ein Generator hat den Status gewechselt (läuft, gestoppt, Warnung ...).",
+        "es": "Un generador cambió de estado (en marcha, detenido, advertencia...)."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Generator",
+            "fr": "Générateur",
+            "de": "Generator",
+            "es": "Generador"
+          }
         },
         {
-          "key": "target",
+          "key": "status",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "New status",
+            "fr": "Nouvel état",
+            "de": "Neuer Status",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "ready",
+              "label": {
+                "en": "Ready",
+                "fr": "Prêt",
+                "de": "Bereit",
+                "es": "Listo"
+              }
+            },
+            {
+              "value": "running",
+              "label": {
+                "en": "Running",
+                "fr": "En marche",
+                "de": "Läuft",
+                "es": "En marcha"
+              }
+            },
+            {
+              "value": "exercising",
+              "label": {
+                "en": "Exercising",
+                "fr": "Test en cours",
+                "de": "Testlauf",
+                "es": "En prueba"
+              }
+            },
+            {
+              "value": "warning",
+              "label": {
+                "en": "Warning",
+                "fr": "Alerte",
+                "de": "Warnung",
+                "es": "Advertencia"
+              }
+            },
+            {
+              "value": "stopped",
+              "label": {
+                "en": "Stopped",
+                "fr": "Arrêté",
+                "de": "Gestoppt",
+                "es": "Detenido"
+              }
+            },
+            {
+              "value": "communication_issue",
+              "label": {
+                "en": "Offline",
+                "fr": "Hors ligne",
+                "de": "Offline",
+                "es": "Sin conexión"
+              }
+            },
+            {
+              "value": "unknown",
+              "label": {
+                "en": "Unknown",
+                "fr": "Inconnu",
+                "de": "Unbekannt",
+                "es": "Desconocido"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "status",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New status",
+            "fr": "Nouvel état",
+            "de": "Neuer Status",
+            "es": "Nuevo estado"
+          }
+        },
+        {
+          "key": "previous_status",
+          "type": "string",
+          "label": {
+            "en": "Previous status",
+            "fr": "État précédent",
+            "de": "Vorheriger Status",
+            "es": "Estado anterior"
+          }
+        },
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Generator name",
+            "fr": "Nom du générateur",
+            "de": "Generatorname",
+            "es": "Nombre del generador"
+          }
+        }
+      ]
+    },
+    {
+      "key": "generator_alert",
+      "label": {
+        "en": "Generator alert",
+        "fr": "Alerte du générateur",
+        "de": "Generatoralarm",
+        "es": "Alerta del generador"
+      },
+      "description": {
+        "en": "A generator raised a warning or a maintenance alert.",
+        "fr": "Un générateur signale une alerte ou un entretien à faire.",
+        "de": "Ein Generator meldet eine Warnung oder eine fällige Wartung.",
+        "es": "Un generador señala una advertencia o un mantenimiento pendiente."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Generator",
+            "fr": "Générateur",
+            "de": "Generator",
+            "es": "Generador"
+          }
+        },
+        {
+          "key": "kind",
+          "type": "multi_select",
+          "label": {
+            "en": "Alert type",
+            "fr": "Type d'alerte",
+            "de": "Alarmtyp",
+            "es": "Tipo de alerta"
+          },
+          "options": [
+            {
+              "value": "warning",
+              "label": {
+                "en": "Warning",
+                "fr": "Alerte",
+                "de": "Warnung",
+                "es": "Advertencia"
+              }
+            },
+            {
+              "value": "maintenance",
+              "label": {
+                "en": "Maintenance",
+                "fr": "Entretien",
+                "de": "Wartung",
+                "es": "Mantenimiento"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "kind",
+          "type": "string",
+          "label": {
+            "en": "Alert type",
+            "fr": "Type d'alerte",
+            "de": "Alarmtyp",
+            "es": "Tipo de alerta"
+          }
+        },
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Generator name",
+            "fr": "Nom du générateur",
+            "de": "Generatorname",
+            "es": "Nombre del generador"
+          }
+        }
+      ]
+    },
+    {
+      "key": "generator_connection",
+      "label": {
+        "en": "Generator connection changed",
+        "fr": "Connexion du générateur changée",
+        "de": "Generatorverbindung geändert",
+        "es": "Conexión del generador cambiada"
+      },
+      "description": {
+        "en": "A generator went online or lost its cloud connection.",
+        "fr": "Un générateur est revenu en ligne ou a perdu sa connexion au cloud.",
+        "de": "Ein Generator ist online gegangen oder hat die Cloud-Verbindung verloren.",
+        "es": "Un generador volvió a estar en línea o perdió su conexión a la nube."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Generator",
+            "fr": "Générateur",
+            "de": "Generator",
+            "es": "Generador"
+          }
+        },
+        {
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "Connection",
+            "fr": "Connexion",
+            "de": "Verbindung",
+            "es": "Conexión"
+          },
+          "options": [
+            {
+              "value": "online",
+              "label": {
+                "en": "Online",
+                "fr": "En ligne",
+                "de": "Online",
+                "es": "En línea"
+              }
+            },
+            {
+              "value": "offline",
+              "label": {
+                "en": "Offline",
+                "fr": "Hors ligne",
+                "de": "Offline",
+                "es": "Sin conexión"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "Connection",
+            "fr": "Connexion",
+            "de": "Verbindung",
+            "es": "Conexión"
+          }
+        },
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Generator name",
+            "fr": "Nom du générateur",
+            "de": "Generatorname",
+            "es": "Nombre del generador"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_generators",
+      "label": {
+        "en": "Refresh the generators",
+        "fr": "Rafraîchir les générateurs",
+        "de": "Generatoren aktualisieren",
+        "es": "Actualizar los generadores"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read MobileLink now instead of waiting for the next poll.",
+        "fr": "Lit MobileLink maintenant sans attendre la prochaine interrogation.",
+        "de": "Liest MobileLink sofort, ohne die nächste Abfrage abzuwarten.",
+        "es": "Lee MobileLink ahora sin esperar a la siguiente consulta."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "count",
+          "type": "number",
+          "label": {
+            "en": "Generators",
+            "fr": "Générateurs",
+            "de": "Generatoren",
+            "es": "Generadores"
+          }
+        },
+        {
+          "key": "running",
+          "type": "number",
+          "label": {
+            "en": "Running",
+            "fr": "En marche",
+            "de": "Laufend",
+            "es": "En marcha"
+          }
+        },
+        {
+          "key": "alerts",
+          "type": "number",
+          "label": {
+            "en": "With an alert",
+            "fr": "Avec une alerte",
+            "de": "Mit Warnung",
+            "es": "Con alerta"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "generators_status",
+      "label": {
+        "en": "Generators",
+        "fr": "Générateurs",
+        "de": "Generatoren",
+        "es": "Generadores"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Status of each generator, with a refresh button.",
+        "fr": "État de chaque générateur, avec un bouton de rafraîchissement.",
+        "de": "Status jedes Generators mit Aktualisierungs-Schaltfläche.",
+        "es": "Estado de cada generador, con un botón de actualización."
+      },
+      "icon": "zap",
+      "action_timeout_seconds": 30
     }
   ]
 }

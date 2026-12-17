@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Generac MobileLink integration, created from the Gladys JavaScript template.
+- First version of the Generac MobileLink integration (cloud): one device per generator with status, running, connection, alert level, run hours and battery voltage.
+- Scene triggers (status changed, alert, connection changed), scene action (refresh the generators) and a dashboard widget.
+- Manifest texts in English, French, German and Spanish; documentation in four languages; cover image.
+
+### Changed
+
+- `@gladysassistant/integration-sdk` is on its latest version (0.16.1).
+
+### Removed
+
+- The template demo devices, the Open-Meteo example and their manifest entries.
 
 [Unreleased]: https://github.com/gboulvin/gladys-generac-mobilelink/commits/main

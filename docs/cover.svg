@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#0b2a4a"/>
+  <rect y="400" width="800" height="134" fill="#d9541e"/>
+  <g transform="translate(400 190)">
+    <rect x="-130" y="-70" width="260" height="140" rx="16" fill="#f4f6f8"/>
+    <rect x="-110" y="-50" width="220" height="100" rx="8" fill="#dfe5ea"/>
+    <g stroke="#9aa7b2" stroke-width="6">
+      <line x1="-90" y1="-35" x2="-90" y2="35"/><line x1="-70" y1="-35" x2="-70" y2="35"/>
+      <line x1="-50" y1="-35" x2="-50" y2="35"/><line x1="-30" y1="-35" x2="-30" y2="35"/>
+    </g>
+    <circle cx="70" cy="0" r="34" fill="#0b2a4a"/>
+    <path d="M78 -22 L56 6 H70 L62 24 L84 -4 H70 Z" fill="#ffd23f"/>
+    <rect x="-100" y="70" width="30" height="16" fill="#6b7885"/><rect x="70" y="70" width="30" height="16" fill="#6b7885"/>
+  </g>
+  <text x="400" y="355" font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="700" fill="#ffffff" text-anchor="middle">Generac MobileLink</text>
+  <text x="400" y="460" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#ffffff" text-anchor="middle">Status · Alerts · Runtime</text>
+</svg>

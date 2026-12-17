@@ -2,11 +2,9 @@
 
 Generac and Honeywell generators: status, alerts, runtime
 
-_Intégration Generac MobileLink pour Gladys Assistant._
-
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 
-> Status: in development. Follow the progress in the [issues](https://github.com/gboulvin/gladys-generac-mobilelink/issues).
+> Unofficial: not affiliated with Generac. MobileLink has no public API, the endpoints are those of its web app and may change.
 
 ## Install
 
